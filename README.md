@@ -88,7 +88,7 @@ services:
     cap_add: [NET_ADMIN]
     restart: unless-stopped
     env_file: .env
-    networks: [tunnel]   # default = internet access to reach the VPS
+    networks: [tunnel] 
     environment:
       MODE: client
       VPS_IP: <vps ip or hostname>
