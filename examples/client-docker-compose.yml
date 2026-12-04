@@ -1,0 +1,25 @@
+services:
+  wireguard:
+    build: ../..
+    cap_add: [NET_ADMIN]
+    restart: unless-stopped
+    env_file: .env
+    networks: [internal, default]     # default = internet access to reach the VPS
+    environment:
+      MODE: client
+      VPS_IP: 203.0.113.10
+      # --- advanced (must match the server) ---
+      # WG_PORT: 51820
+      # TUNNEL_SERVER_IP: 10.13.13.1
+      # TUNNEL_CLIENT_IP: 10.13.13.2
+      # TUNNEL_CIDR: 24
+
+  traefik:
+    image: traefik:v3
+    network_mode: service:wireguard
+    depends_on: [wireguard]
+    # ...
+
+networks:
+  internal:
+    internal: true                    # services you expose go on this network too

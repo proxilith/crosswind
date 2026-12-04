@@ -1,0 +1,18 @@
+services:
+  wireguard:
+    build: ../..                  # or image: <your registry>/wg-tunnel:latest
+    network_mode: host
+    cap_add: [NET_ADMIN]
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      MODE: server
+      FORWARD_TCP: "80,443,25,143,465,587,993,2222,8443"
+      FORWARD_UDP: "25565,24454"
+      # --- advanced (all optional) ---
+      # WG_PORT: 51820
+      # TUNNEL_SERVER_IP: 10.13.13.1
+      # TUNNEL_CLIENT_IP: 10.13.13.2
+      # TUNNEL_CIDR: 24
+      # PUBLIC_IF: ens6
+      # WG_INTERFACE: wgt0
